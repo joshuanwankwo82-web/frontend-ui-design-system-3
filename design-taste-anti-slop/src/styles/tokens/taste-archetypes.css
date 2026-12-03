@@ -1,0 +1,113 @@
+/* src/styles/tokens/taste-archetypes.css
+ * Layer 0 — Aesthetic Archetype Profiles, Density Modes & Baseline 2026 Optical Text Box Trim.
+ * Overrides ONLY semantic `--color-*`, `--font-*`, `--radius-*`, and density spacing variables
+ * via `[data-archetype]` and `[data-density]` so component CSS never changes across visual worlds.
+ */
+@layer reset, tokens, base, layout, primitives, patterns, states, motion, utilities;
+
+@layer tokens {
+  :root {
+    --density-pad-block: 0.75rem;
+    --density-pad-inline: 1rem;
+    --density-gap: 1rem;
+    --density-row-height: 2.75rem;
+  }
+
+  /* 1. Quantitative Density Dial (`VISUAL_DENSITY` 1–10 mapped to DOM state) */
+  [data-density="spacious"] {
+    --density-pad-block: 1.25rem;
+    --density-pad-inline: 1.5rem;
+    --density-gap: 1.5rem;
+    --density-row-height: 3.25rem;
+  }
+
+  [data-density="comfortable"] {
+    --density-pad-block: 0.75rem;
+    --density-pad-inline: 1rem;
+    --density-gap: 1rem;
+    --density-row-height: 2.75rem;
+  }
+
+  [data-density="compact"] {
+    --density-pad-block: 0.375rem;
+    --density-pad-inline: 0.75rem;
+    --density-gap: 0.625rem;
+    --density-row-height: 2.25rem; /* Pair with >=24px WCAG 2.5.8 AA pointer target floor */
+  }
+
+  /* 2. Researched Aesthetic Archetypes (replaces generic Indigo-500 LLM defaults) */
+  [data-archetype="industrial-mono"] {
+    --font-sans: "Geist", "Inter Fallback", system-ui, -apple-system, sans-serif;
+    --font-mono: "Geist Mono", "JetBrains Mono", ui-monospace, monospace;
+    --radius-sm: 0.25rem;
+    --radius-md: 0.375rem;
+    --radius-lg: 0.5rem;
+    --color-brand-primary: oklch(0.320 0.020 255);
+    --color-brand-primary-hover: oklch(0.240 0.020 255);
+  }
+
+  [data-archetype="industrial-mono"][data-theme="dark"] {
+    --color-brand-primary: oklch(0.920 0.010 255);
+    --color-brand-primary-hover: oklch(0.840 0.015 255);
+    --color-text-on-brand: oklch(0.145 0.014 250);
+  }
+
+  [data-archetype="institutional-cockpit"] {
+    --font-sans: "Plus Jakarta Sans", "Inter Fallback", system-ui, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+    --radius-sm: 0.25rem;
+    --radius-md: 0.5rem;
+    --color-brand-primary: oklch(0.440 0.145 165);
+    --color-brand-primary-hover: oklch(0.380 0.135 165);
+    --color-brand-subtle: oklch(0.955 0.035 165);
+  }
+
+  [data-archetype="institutional-cockpit"][data-theme="dark"] {
+    --color-brand-primary: oklch(0.720 0.145 165);
+    --color-brand-primary-hover: oklch(0.780 0.135 165);
+    --color-text-on-brand: oklch(0.145 0.014 250);
+    --color-brand-subtle: oklch(0.240 0.055 165);
+  }
+
+  [data-archetype="warm-editorial"] {
+    --font-display: "Instrument Serif", Georgia, Cambria, serif;
+    --font-sans: "Source Sans 3", system-ui, -apple-system, sans-serif;
+    --color-surface-canvas: oklch(0.978 0.008 80);
+    --color-surface-raised: oklch(0.992 0.004 80);
+    --color-surface-subtle: oklch(0.952 0.012 78);
+    --color-border-subtle: oklch(0.875 0.014 78);
+    --color-brand-primary: oklch(0.465 0.135 42);
+    --color-brand-primary-hover: oklch(0.405 0.130 40);
+    --color-brand-subtle: oklch(0.945 0.035 55);
+  }
+
+  [data-archetype="warm-editorial"][data-theme="dark"] {
+    --color-surface-canvas: oklch(0.165 0.010 65);
+    --color-surface-raised: oklch(0.215 0.012 65);
+    --color-surface-subtle: oklch(0.265 0.014 65);
+    --color-border-subtle: oklch(0.310 0.014 65);
+    --color-brand-primary: oklch(0.740 0.125 48);
+    --color-brand-primary-hover: oklch(0.800 0.115 48);
+    --color-text-on-brand: oklch(0.165 0.010 65);
+  }
+
+  [data-archetype="organic-commerce"] {
+    --font-sans: "Outfit", "Inter Fallback", system-ui, sans-serif;
+    --font-mono: "Space Mono", ui-monospace, monospace;
+    --radius-md: 0.375rem;
+    --color-brand-primary: oklch(0.360 0.085 152);
+    --color-brand-primary-hover: oklch(0.300 0.080 152);
+    --color-brand-subtle: oklch(0.950 0.030 150);
+  }
+}
+
+@layer base {
+  /* Baseline 2026 Optical Text Box Trim: crops half-leading above cap-height and below
+   * alphabetic baseline so buttons, badges, and split-hero headers align optically to 0.5px. */
+  @supports (text-box-trim: trim-both) and (text-box-edge: cap alphabetic) {
+    :is(h1, h2, h3, .optical-trim, .ds-btn, .badge) {
+      text-box-trim: trim-both;
+      text-box-edge: cap alphabetic;
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "frontend-ui-design-system-workspace",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Production-grade 7-Layer AI Agentic Frontend UI/UX Design System, W3C DTCG 2025.10 Token Compiler, Tailwind v4 Semantic Bridge, Taste Calibration Dealer, and Deterministic Anti-AI-Slop CI Gate.",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "tokens:build": "node design-systems-handoff/scripts/compile-tokens.mjs",
+    "taste:deal": "node design-taste-anti-slop/scripts/deal-direction.mjs",
+    "audit:slop": "node design-taste-anti-slop/scripts/detect-ai-slop.mjs --strict .",
+    "audit:diff": "node design-taste-anti-slop/scripts/diff-guard.mjs HEAD",
+    "verify": "node scripts/verify-workspace.mjs",
+    "test": "node scripts/verify-workspace.mjs"
+  }
+}

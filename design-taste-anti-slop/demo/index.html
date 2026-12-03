@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-archetype="precision-swiss" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design Taste, Archetype Dealer &amp; Anti-AI-Slop Engineering Workbench</title>
+<style>
+  @layer reset, tokens, base, layout, primitives, patterns, states, motion, utilities;
+
+  @layer reset {
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+  }
+
+  @layer tokens {
+    :root, [data-theme="light"] {
+      color-scheme: light;
+      --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-display: var(--font-sans);
+      --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      --color-surface-sunken: oklch(0.965 0.004 250);
+      --color-surface-canvas: oklch(0.985 0.002 250);
+      --color-surface-raised: oklch(1 0 0);
+      --color-surface-subtle: oklch(0.965 0.004 250);
+      --color-text-primary: oklch(0.145 0.014 250);
+      --color-text-muted: oklch(0.510 0.014 250);
+      --color-text-on-brand: oklch(1 0 0);
+      --color-border-subtle: oklch(0.865 0.008 250);
+      --color-border-control: oklch(0.630 0.012 250);
+      --color-border-focus: oklch(0.475 0.205 262);
+      --color-focus-halo: oklch(1 0 0);
+      --color-brand-primary: oklch(0.505 0.190 258);
+      --color-brand-primary-hover: oklch(0.445 0.190 258);
+      --color-brand-subtle: oklch(0.950 0.035 255);
+      --color-status-danger: oklch(0.505 0.195 25);
+      --color-status-danger-bg: oklch(0.950 0.045 25);
+      --color-status-success: oklch(0.480 0.140 150);
+      --color-status-success-bg: oklch(0.955 0.045 150);
+      --radius-sm: 0.375rem;
+      --radius-md: 0.625rem;
+      --radius-lg: 0.875rem;
+      --density-pad-block: 0.75rem;
+      --density-pad-inline: 1rem;
+      --density-gap: 1rem;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --color-surface-sunken: oklch(0.145 0.014 250);
+      --color-surface-canvas: oklch(0.145 0.014 250);
+      --color-surface-raised: oklch(0.210 0.016 250);
+      --color-surface-subtle: oklch(0.285 0.016 250);
+      --color-text-primary: oklch(0.985 0.002 250);
+      --color-text-muted: oklch(0.840 0.010 250);
+      --color-text-on-brand: oklch(1 0 0);
+      --color-border-subtle: oklch(0.285 0.016 250);
+      --color-border-control: oklch(0.540 0.014 250);
+      --color-border-focus: oklch(0.720 0.175 262);
+      --color-focus-halo: oklch(0.145 0.014 250);
+      --color-brand-primary: oklch(0.580 0.195 258);
+      --color-brand-primary-hover: oklch(0.640 0.185 258);
+      --color-brand-subtle: oklch(0.240 0.075 260);
+      --color-status-danger: oklch(0.840 0.115 22);
+      --color-status-danger-bg: oklch(0.245 0.065 25);
+      --color-status-success: oklch(0.845 0.115 150);
+      --color-status-success-bg: oklch(0.245 0.055 150);
+    }
+
+    [data-density="spacious"] { --density-pad-block: 1.25rem; --density-pad-inline: 1.5rem; --density-gap: 1.5rem; }
+    [data-density="comfortable"] { --density-pad-block: 0.75rem; --density-pad-inline: 1rem; --density-gap: 1rem; }
+    [data-density="compact"] { --density-pad-block: 0.45rem; --density-pad-inline: 0.75rem; --density-gap: 0.625rem; }
+
+    [data-archetype="industrial-mono"] {
+      --font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
+      --radius-sm: 0.25rem;
+      --radius-md: 0.375rem;
+      --radius-lg: 0.5rem;
+      --color-brand-primary: oklch(0.280 0.020 255);
+      --color-brand-primary-hover: oklch(0.200 0.020 255);
+    }
+    [data-archetype="industrial-mono"][data-theme="dark"] {
+      --color-brand-primary: oklch(0.920 0.010 255);
+      --color-text-on-brand: oklch(0.145 0.014 250);
+    }
+
+    [data-archetype="institutional-cockpit"] {
+      --radius-md: 0.5rem;
+      --color-brand-primary: oklch(0.440 0.145 165);
+      --color-brand-primary-hover: oklch(0.380 0.135 165);
+      --color-brand-subtle: oklch(0.955 0.035 165);
+    }
+    [data-archetype="institutional-cockpit"][data-theme="dark"] {
+      --color-brand-primary: oklch(0.720 0.145 165);
+      --color-text-on-brand: oklch(0.145 0.014 250);
+      --color-brand-subtle: oklch(0.240 0.055 165);
+    }
+
+    [data-archetype="warm-editorial"] {
+      --font-display: Georgia, Cambria, "Times New Roman", serif;
+      --color-surface-canvas: oklch(0.978 0.008 80);
+      --color-surface-raised: oklch(0.992 0.004 80);
+      --color-surface-subtle: oklch(0.952 0.012 78);
+      --color-border-subtle: oklch(0.875 0.014 78);
+      --color-brand-primary: oklch(0.465 0.135 42);
+      --color-brand-primary-hover: oklch(0.405 0.130 40);
+      --color-brand-subtle: oklch(0.945 0.035 55);
+    }
+    [data-archetype="warm-editorial"][data-theme="dark"] {
+      --color-surface-canvas: oklch(0.165 0.010 65);
+      --color-surface-raised: oklch(0.215 0.012 65);
+      --color-surface-subtle: oklch(0.265 0.014 65);
+      --color-border-subtle: oklch(0.310 0.014 65);
+      --color-brand-primary: oklch(0.740 0.125 48);
+      --color-text-on-brand: oklch(0.165 0.010 65);
+    }
+  }
+
+  @layer base {
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-surface-canvas);
+      color: var(--color-text-primary);
+      line-height: 1.55;
+    }
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+    code, pre, textarea { font-family: var(--font-mono); }
+  }
+
+  @layer layout {
+    .shell { max-inline-size: 78rem; margin-inline: auto; padding: 1.5rem clamp(1rem, 2.5vw, 2rem) 4rem; display: grid; gap: 2rem; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-block-end: 1rem; border-block-end: 1px solid var(--color-border-subtle); }
+    .controls-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+  }
+
+  @layer primitives {
+    .ds-btn, select {
+      min-block-size: 2.75rem;
+      padding-inline: 0.9rem;
+      border: 1px solid var(--color-border-control);
+      border-radius: var(--radius-md);
+      background: var(--color-surface-raised);
+      color: var(--color-text-primary);
+      font: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .ds-btn[data-variant="primary"] {
+      background: var(--color-brand-primary);
+      border-color: var(--color-brand-primary);
+      color: var(--color-text-on-brand);
+    }
+    .ds-btn[aria-pressed="true"] {
+      outline: 2px solid var(--color-brand-primary);
+      outline-offset: 1px;
+    }
+    :is(.ds-btn, select, textarea):focus-visible {
+      outline: 3px solid var(--color-border-focus);
+      outline-offset: 2px;
+      box-shadow: 0 0 0 2px var(--color-focus-halo);
+    }
+  }
+
+  @layer patterns {
+    .specimen-stage {
+      background: var(--color-surface-raised);
+      border: 1px solid var(--color-border-subtle);
+      border-radius: var(--radius-lg);
+      padding: var(--density-pad-inline);
+      display: grid;
+      gap: var(--density-gap);
+    }
+    .hero-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; align-items: center; }
+    @media (min-width: 52rem) { .hero-split { grid-template-columns: 7fr 5fr; } }
+    .cockpit-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+      border-block: 1px solid var(--color-border-subtle);
+    }
+    .cockpit-metric { padding: var(--density-pad-block) var(--density-pad-inline); font-variant-numeric: tabular-nums; }
+    .cockpit-metric + .cockpit-metric { border-inline-start: 1px solid var(--color-border-subtle); }
+    .scanner-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+    @media (min-width: 56rem) { .scanner-grid { grid-template-columns: 1fr 1fr; } }
+    .finding-item { padding: 0.75rem; border-radius: var(--radius-sm); border-inline-start: 3px solid var(--color-status-danger); background: var(--color-status-danger-bg); font-size: 0.85rem; }
+    .pass-banner { padding: 0.85rem 1rem; border-radius: var(--radius-sm); border-inline-start: 3px solid var(--color-status-success); background: var(--color-status-success-bg); font-weight: 600; }
+    .slop-demo-box {
+      background: linear-gradient(135deg, #4f46e5, #9333ea, #ec4899); /* slop-ignore-line */
+      color: #ffffff;
+      padding: 2rem;
+      border-radius: 1.5rem;
+      text-align: center;
+    }
+  }
+</style>
+</head>
+<body>
+  <main class="shell">
+    <header class="toolbar">
+      <div>
+        <p style="margin:0 0 0.25rem;font-size:0.75rem;color:var(--color-text-muted);font-family:var(--font-mono);">LAYER 0 · DESIGN TASTE &amp; ANTI-SLOP GATE</p>
+        <h1 style="font-size:clamp(1.4rem,1.1rem+1.2vw,2rem);">Archetype Calibration &amp; Slop Detector</h1>
+      </div>
+      <div class="controls-row">
+        <label style="font-size:0.8rem;font-weight:600;">
+          Archetype
+          <select id="sel-archetype" aria-label="Select aesthetic archetype">
+            <option value="precision-swiss">Precision Swiss (SaaS)</option>
+            <option value="industrial-mono">Industrial Mono (DevTools)</option>
+            <option value="institutional-cockpit">Institutional Cockpit (Fintech)</option>
+            <option value="warm-editorial">Warm Editorial (Publishing)</option>
+          </select>
+        </label>
+        <label style="font-size:0.8rem;font-weight:600;">
+          Density
+          <select id="sel-density" aria-label="Select visual density">
+            <option value="spacious">Spacious (Dial 3)</option>
+            <option value="comfortable" selected>Comfortable (Dial 5)</option>
+            <option value="compact">Compact Cockpit (Dial 8)</option>
+          </select>
+        </label>
+        <button type="button" class="ds-btn" id="btn-theme">Toggle Dark</button>
+      </div>
+    </header>
+
+    <section class="specimen-stage" aria-labelledby="compare-heading">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
+        <h2 id="compare-heading" style="font-size:1.15rem;">1. Before vs. After: Rejecting Statistical LLM Defaults</h2>
+        <div style="display:flex;gap:0.5rem;">
+          <button type="button" class="ds-btn" id="btn-view-crafted" aria-pressed="true">Crafted System (Pass)</button>
+          <button type="button" class="ds-btn" id="btn-view-slop" aria-pressed="false">Typical AI Slop (Blocked)</button>
+        </div>
+      </div>
+
+      <div id="panel-crafted">
+        <div class="hero-split">
+          <div style="display:grid;gap:0.85rem;">
+            <h3 style="font-size:clamp(1.5rem,1.2rem+1.5vw,2.25rem);">Deterministic ledger reconciliation in 40 milliseconds</h3>
+            <p style="margin:0;color:var(--color-text-muted);max-inline-size:56ch;">
+              Match multi-currency Stripe, ACH, and wire settlements against internal journal entries with row-level audit trails and zero manual CSV exports.
+            </p>
+            <div style="display:flex;gap:0.65rem;flex-wrap:wrap;">
+              <button type="button" class="ds-btn" data-variant="primary">Inspect Live Ledger</button>
+              <button type="button" class="ds-btn">Read API Spec</button>
+            </div>
+          </div>
+          <div style="background:var(--color-surface-sunken);border:1px solid var(--color-border-subtle);border-radius:var(--radius-md);padding:1rem;font-family:var(--font-mono);font-size:0.8rem;">
+            <div style="display:flex;justify-content:space-between;color:var(--color-text-muted);margin-block-end:0.5rem;">
+              <span>BATCH #8841-UTC</span><span>MATCHED 100%</span>
+            </div>
+            <div style="border-block-start:1px solid var(--color-border-subtle);padding-block-start:0.5rem;display:grid;gap:0.35rem;font-variant-numeric:tabular-nums;">
+              <div style="display:flex;justify-content:space-between;"><span>ACH_SETTLE_091</span><span>$142,890.00</span></div>
+              <div style="display:flex;justify-content:space-between;"><span>WIRE_EUR_442</span><span>$38,120.50</span></div>
+              <div style="display:flex;justify-content:space-between;font-weight:700;"><span>Variance</span><span>$0.00</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cockpit-strip" style="margin-block-start:1.25rem;" aria-label="Sample settlement metrics">
+          <div class="cockpit-metric">
+            <span style="font-size:0.75rem;color:var(--color-text-muted);">Median Match Latency (Sample)</span>
+            <strong style="font-size:1.35rem;display:block;">38.4 ms</strong>
+          </div>
+          <div class="cockpit-metric">
+            <span style="font-size:0.75rem;color:var(--color-text-muted);">Unreconciled Exceptions</span>
+            <strong style="font-size:1.35rem;display:block;">0</strong>
+          </div>
+          <div class="cockpit-metric">
+            <span style="font-size:0.75rem;color:var(--color-text-muted);">Supported Ledger Schemas</span>
+            <strong style="font-size:1.35rem;display:block;">14</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- slop-ignore-start -->
+      <div id="panel-slop" hidden>
+        <div class="slop-demo-box">
+          <p style="font-size:0.75rem;letter-spacing:0.1em;margin:0 0 0.5rem;">SECTION 01 · NEXT-GEN AI</p>
+          <h3 style="font-size:2rem;color:#fff;margin-block-end:0.5rem;">Supercharge Your Financial Workflow</h3>
+          <p style="margin:0 auto 1rem;max-inline-size:44ch;opacity:0.9;">Unleash the full potential of seamless synergy across 10,000+ teams worldwide.</p>
+          <p style="font-size:0.8rem;margin:0;background:rgb(0 0 0 / 0.35);padding:0.5rem;border-radius:0.5rem;">
+            Blocked by Gate: SLOP-002 (Purple-Pink Gradient), SLOP-007 (Buzzword Cliché), SLOP-009 (Section 01 Eyebrow), SLOP-010 (Unverified 10,000+ Claim).
+          </p>
+        </div>
+      </div>
+      <!-- slop-ignore-end -->
+    </section>
+
+    <section class="specimen-stage" aria-labelledby="scanner-heading">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
+        <h2 id="scanner-heading" style="font-size:1.15rem;">2. Live Anti-AI-Slop Static Scanner</h2>
+        <div style="display:flex;gap:0.5rem;">
+          <button type="button" class="ds-btn" id="btn-load-bad">Load Slop Sample</button>
+          <button type="button" class="ds-btn" id="btn-load-clean">Load Clean Sample</button>
+        </div>
+      </div>
+      <div class="scanner-grid">
+        <div>
+          <label for="code-input" style="display:block;font-size:0.8rem;font-weight:600;margin-block-end:0.35rem;">HTML / JSX / CSS Snippet</label>
+          <textarea id="code-input" rows="10" style="inline-size:100%;padding:0.75rem;border-radius:var(--radius-sm);border:1px solid var(--color-border-control);background:var(--color-surface-sunken);color:var(--color-text-primary);font-size:0.8rem;"></textarea>
+        </div>
+        <div>
+          <span style="display:block;font-size:0.8rem;font-weight:600;margin-block-end:0.35rem;">Gate Diagnostic Output</span>
+          <div id="scan-results" role="status" aria-live="polite" style="display:grid;gap:0.5rem;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      document.getElementById("sel-archetype").addEventListener("change", (e) => {
+        root.setAttribute("data-archetype", e.target.value);
+      });
+      document.getElementById("sel-density").addEventListener("change", (e) => {
+        root.setAttribute("data-density", e.target.value);
+      });
+      document.getElementById("btn-theme").addEventListener("click", () => {
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+      });
+
+      const btnCrafted = document.getElementById("btn-view-crafted");
+      const btnSlop = document.getElementById("btn-view-slop");
+      const panelCrafted = document.getElementById("panel-crafted");
+      const panelSlop = document.getElementById("panel-slop");
+
+      btnCrafted.addEventListener("click", () => {
+        btnCrafted.setAttribute("aria-pressed", "true");
+        btnSlop.setAttribute("aria-pressed", "false");
+        panelCrafted.hidden = false;
+        panelSlop.hidden = true;
+      });
+      btnSlop.addEventListener("click", () => {
+        btnSlop.setAttribute("aria-pressed", "true");
+        btnCrafted.setAttribute("aria-pressed", "false");
+        panelSlop.hidden = false;
+        panelCrafted.hidden = true;
+      });
+
+      const BAD_SAMPLE = [
+        '<div class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 transition-all">', // slop-ignore-line
+        '  <span>SECTION 01</span>', // slop-ignore-line
+        '  <h1>Supercharge your workflow with SmartFlow</h1>', // slop-ignore-line
+        '  <p>Trusted by 10,000+ teams worldwide</p>', // slop-ignore-line
+        '  <div onClick="submit()" class="focus:outline-none">\u{1F680} Get Started</div>', // slop-ignore-line
+        '</div>'
+      ].join("\n");
+
+      const CLEAN_SAMPLE = [
+        '<section class="hero-split">',
+        '  <h1>Deterministic ledger reconciliation in 40ms</h1>',
+        '  <button type="button" class="ds-btn" data-variant="primary">',
+        '    Inspect Live Ledger',
+        '  </button>',
+        '</section>'
+      ].join("\n");
+
+      const RULES = [
+        { id: "SLOP-001", sev: "P0", msg: "Emoji in UI chrome/button", re: /[\u{1F680}\u{2728}\u{1F525}\u{26A1}]/u }, // slop-ignore-line
+        { id: "SLOP-002", sev: "P0", msg: "AI purple/indigo-to-pink gradient reflex", re: /from-(indigo|purple|violet)-[456]00.*to-(pink|purple|fuchsia)-[456]00/i }, // slop-ignore-line
+        { id: "SLOP-003", sev: "P0", msg: "Clickable <div> without button semantics", re: /<div[^>]*\bonClick=/i }, // slop-ignore-line
+        { id: "SLOP-004", sev: "P0", msg: "Focus outline removed without :focus-visible", re: /focus:outline-none/ }, // slop-ignore-line
+        { id: "SLOP-005", sev: "P0", msg: "Layout-thrashing transition-all", re: /\btransition-all\b|transition:\s*all\b/ }, // slop-ignore-line
+        { id: "SLOP-006", sev: "P0", msg: "Startup-slop brand name or /placeholder.svg", re: /\b(SmartFlow|CloudlyAI|Acme Corp)\b|\/placeholder\.svg/i }, // slop-ignore-line
+        { id: "SLOP-007", sev: "HIGH", msg: "Generic AI buzzword ('Supercharge / Unleash / Elevate')", re: /\b(supercharge your|unleash the power|elevate your workflow)\b/i }, // slop-ignore-line
+        { id: "SLOP-009", sev: "HIGH", msg: "Textbook 'SECTION 01' eyebrow", re: />\s*SECTION\s*0?\d\s*</i }, // slop-ignore-line
+        { id: "SLOP-010", sev: "HIGH", msg: "Unverified 'Trusted by 10,000+ teams' vanity claim", re: /trusted by 10,000\+\s*teams/i } // slop-ignore-line
+      ];
+
+      const input = document.getElementById("code-input");
+      const out = document.getElementById("scan-results");
+
+      function runScan() {
+        const val = input.value;
+        const hits = RULES.filter((r) => r.re.test(val));
+        out.replaceChildren();
+        if (hits.length === 0) {
+          const ok = document.createElement("div");
+          ok.className = "pass-banner";
+          ok.textContent = "PASS: 0 P0/HIGH AI-slop tells detected.";
+          out.appendChild(ok);
+          return;
+        }
+        hits.forEach((h) => {
+          const el = document.createElement("div");
+          el.className = "finding-item";
+          el.textContent = "[" + h.sev + "] " + h.id + ": " + h.msg;
+          out.appendChild(el);
+        });
+      }
+
+      input.addEventListener("input", runScan);
+      document.getElementById("btn-load-bad").addEventListener("click", () => { input.value = BAD_SAMPLE; runScan(); });
+      document.getElementById("btn-load-clean").addEventListener("click", () => { input.value = CLEAN_SAMPLE; runScan(); });
+      input.value = BAD_SAMPLE;
+      runScan();
+    })();
+  </script>
+</body>
+</html>

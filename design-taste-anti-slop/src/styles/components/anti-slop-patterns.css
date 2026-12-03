@@ -1,0 +1,111 @@
+/* src/styles/components/anti-slop-patterns.css
+ * Anti-Slop Structural Patterns:
+ *   1. Asymmetric 7/5 Split Hero (replaces centered sparkle-pill + gradient H1 + 2-button reflex)
+ *   2. Diverse Bento Grid (varied spans + sunken/raised/brand-subtle tonal contrast, zero 6-card clone soup)
+ *   3. High-Density Cockpit Metric Strip (VISUAL_DENSITY >= 7: hairline rules + tabular-nums, zero box-in-box cards)
+ */
+@layer reset, tokens, base, layout, primitives, patterns, states, motion, utilities;
+
+@layer patterns {
+  /* Pattern 1: Asymmetric 7/5 Split Hero (`DESIGN_VARIANCE >= 5`) */
+  .hero-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.5rem, 3vw, 3rem);
+    align-items: center;
+    padding-block: clamp(2rem, 5vw, 4.5rem);
+  }
+
+  @media (min-width: 56rem) {
+    .hero-split {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
+  }
+
+  .hero-split__copy {
+    display: grid;
+    gap: var(--space-4, 1rem);
+    max-inline-size: 58ch;
+  }
+
+  .hero-split__artifact {
+    background: var(--color-surface-raised);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-lg, 1rem);
+    padding: var(--density-pad-inline, 1rem);
+  }
+
+  /* Pattern 2: Tonal Diverse Bento Grid (at least 2 cells vary span & surface tone) */
+  .bento-diverse {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: var(--density-gap, 1rem);
+  }
+
+  @media (min-width: 56rem) {
+    .bento-diverse {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+    .bento-cell--primary {
+      grid-column: span 7;
+    }
+    .bento-cell--secondary {
+      grid-column: span 5;
+    }
+    .bento-cell--third {
+      grid-column: span 4;
+    }
+  }
+
+  .bento-cell {
+    display: grid;
+    align-content: space-between;
+    gap: var(--space-4, 1rem);
+    padding: var(--density-pad-inline, 1.25rem);
+    border-radius: var(--radius-md, 0.75rem);
+    background: var(--color-surface-raised);
+    border: 1px solid var(--color-border-subtle);
+  }
+
+  .bento-cell[data-tone="sunken"] {
+    background: var(--color-surface-sunken);
+  }
+
+  .bento-cell[data-tone="accent-subtle"] {
+    background: var(--color-brand-subtle);
+  }
+
+  /* Pattern 3: High-Density Cockpit Telemetry Strip (`VISUAL_DENSITY >= 7`)
+   * Replaces nested rounded KPI cards with crisp top/inline hairlines & tabular-nums */
+  .cockpit-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+    border-block-start: 1px solid var(--color-border-subtle);
+    border-block-end: 1px solid var(--color-border-subtle);
+  }
+
+  .cockpit-metric {
+    display: grid;
+    gap: 0.25rem;
+    padding-block: var(--density-pad-block, 0.75rem);
+    padding-inline: var(--density-pad-inline, 1rem);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cockpit-metric + .cockpit-metric {
+    border-inline-start: 1px solid var(--color-border-subtle);
+  }
+
+  .cockpit-metric__label {
+    font-size: var(--text-xs, 0.75rem);
+    color: var(--color-text-muted);
+    font-weight: 500;
+  }
+
+  .cockpit-metric__value {
+    font-size: var(--text-xl, 1.5rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--color-text-primary);
+  }
+}
